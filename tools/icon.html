@@ -1,0 +1,12 @@
+<!doctype html><!-- Génère l'icône de l'app (512×512) -->
+<canvas id="c" width="1024" height="1024" style="width:512px;height:512px;display:block"></canvas><style>body{margin:0}</style>
+<script type="module">
+import * as A from '../js/art.js';
+const g = document.getElementById('c').getContext('2d'); g.scale(2, 2);
+const bg = g.createRadialGradient(256, 250, 0, 256, 256, 380);
+bg.addColorStop(0, '#ffb648'); bg.addColorStop(.5, '#d5572f'); bg.addColorStop(1, '#5b1f4a');
+g.fillStyle = bg; g.fillRect(0, 0, 512, 512);
+g.save(); g.translate(256, 300); A.drawRock(g, 165, 21, 2, 'rock'); g.restore();
+g.save(); g.translate(120, 450); g.rotate(.72); A.drawPick(g, 8, 400); g.restore();
+document.body.dataset.ok = 1;
+</script>

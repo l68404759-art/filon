@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Filon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="Casse des rochers, recrute des robots, descends jusqu'au noyau.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d0f24">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Filon">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" aria-label="Rocher à miner"></canvas>
+
+  <header id="hud">
+    <div class="row">
+      <button class="round" id="btn-settings" aria-label="Réglages"></button>
+      <div class="gold"><span id="gold-ico"></span><b id="gold">0</b></div>
+      <button class="pill" id="btn-gems" aria-label="Gemmes"><span id="gem-ico"></span><b id="gems">0</b></button>
+    </div>
+    <div class="power"><span id="tap-dmg"></span><span id="dps"></span></div>
+    <div class="stage">
+      <div class="stage-top"><span id="biome"></span><b id="floor"></b></div>
+      <div id="pips"></div>
+      <div class="hp"><i id="hp-fill"></i><span id="hp-text"></span></div>
+      <div id="timer"><i></i><span></span></div>
+    </div>
+  </header>
+
+  <div id="combo"><b></b><span>combo</span></div>
+  <div id="hint"></div>
+  <button id="challenge">Défier le boss</button>
+  <div id="skills"></div>
+  <div id="buffs"></div>
+
+  <section id="panel"><div id="panel-head"></div><div id="panel-body"></div></section>
+  <nav id="tabs"></nav>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modal" hidden></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
