@@ -320,16 +320,12 @@ export class UI {
     this.modal(`<h2>Cadeau du jour</h2><p>Reviens chaque jour. Si tu en rates un, tu ne perds rien.</p><div class="days">${D.LOGIN.map((g, i) => `<div class="${i < n ? 'past' : i === n ? 'now' : ''}">Jour ${i + 1}<b><span class="gemc">${svg('gem')}</span>${g}</b></div>`).join('')}</div>`,
       [{ label: `Prendre ${D.LOGIN[n]} gemmes`, c: 'go', fn: () => { const g = this.game.claimLogin(); if (g) { sfx('gem'); this.toast(`+${g} gemmes`); this.hooks.save(); } } }]);
   }
-  install() {
-    this.modal(`<h2>Installe Filon</h2><p>Dans Safari, touche <b>Partager</b>, puis <b>Sur l'écran d'accueil</b>.</p><p>Fais-le avant de jouer : la partie de l'app installée est séparée de celle de Safari.</p>`, [{ label: 'Compris', c: 'go' }]);
-  }
-
   settings() {
     const s = this.game.s, st = s.stats;
     const opts = [['sfx', 'Bruitages'], ['music', 'Musique'], ['shake', "Secousses d'écran"]];
     this.modal(`<h2>Réglages</h2>${opts.map(([k, l]) => `<button class="opt ${s.set[k] ? 'on' : ''}" data-k="${k}" role="switch" aria-checked="${s.set[k]}">${l}<i class="sw"></i></button>`).join('')}
       <div class="stats">${[['Record', 'étage ' + st.best], ['Or total', fmt(st.goldAll)], ['Rochers cassés', fmt(st.blocks)], ['Coups donnés', fmt(st.taps)], ['Renaissances', st.prestiges], ['Temps de jeu', duration(st.time)]].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`,
-    [{ label: 'Fermer', c: 'go' }, { label: 'Sauvegarde', fn: () => this.backup() }, { label: 'Tout effacer', link: true, fn: () => this.wipe() }]);
+    [{ label: 'Fermer', c: 'go' }, { label: 'Tous les jeux', fn: () => { this.hooks.save(); location.href = '../'; return false; } }, { label: 'Sauvegarde', fn: () => this.backup() }, { label: 'Tout effacer', link: true, fn: () => this.wipe() }]);
     $('modal').querySelectorAll('.opt').forEach(b => { b.onclick = () => { const k = b.dataset.k; s.set[k] = !s.set[k]; b.classList.toggle('on', s.set[k]); b.setAttribute('aria-checked', s.set[k]); configure(s.set); sfx('tab'); this.hooks.save(); }; });
   }
   backup() {

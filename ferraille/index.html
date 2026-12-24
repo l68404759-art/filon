@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ferraille</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17131c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arcado">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="play" hidden>
+  <div id="hurt"></div><div id="dirs"></div>
+  <div id="scope"></div>
+  <div id="cross"><i></i><i></i><i></i><i></i><b></b></div><div id="mark"><i></i><i></i><i></i><i></i></div>
+  <div id="top"><div id="obj"></div><div id="bossbar"><span>Colosse</span><div><i></i></div></div></div>
+  <canvas id="radar" width="176" height="176"></canvas>
+  <div id="feed"></div>
+  <div id="banner"><b></b><span></span></div>
+  <div id="life"><div class="bar"><i></i></div><b></b></div>
+  <div id="ammo"><b></b><span></span><em></em></div>
+  <div id="stick"><i></i></div>
+  <div id="pads"></div>
+</div>
+
+<main id="menu"></main>
+<div id="over" hidden></div>
+<div id="load"><b>Ferraille</b><div><i></i></div><span>Chargement</span></div>
+<div id="toast" aria-live="polite"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

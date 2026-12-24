@@ -172,5 +172,7 @@ h3:first-child { margin-top: 2px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .link { font-weight: 700; font-size: 14px; color: #9d2f1d; min-height: 44px; }
 
+#turn { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) { #turn { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; text-align: center; gap: 6px; background: var(--plum); color: #f3dcb6; font-weight: 600; } #turn b { font-size: 24px; color: #fff; } }
 @media (max-height: 700px) { :root { --panel: 37%; } .gold { font-size: 27px; } .stage { margin-top: 4px; } #combo, #toasts { top: calc(var(--st) + 130px); } }
 @media (prefers-reduced-motion: reduce) { .sheet, .medal, #hint { animation: none; } }

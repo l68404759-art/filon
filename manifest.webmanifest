@@ -1,6 +1,6 @@
 {
-  "name": "Filon", "short_name": "Filon", "lang": "fr", "id": "./", "start_url": "./", "scope": "./",
-  "display": "standalone", "orientation": "portrait", "background_color": "#1d0f24", "theme_color": "#1d0f24",
+  "name": "Arcado", "short_name": "Arcado", "lang": "fr", "id": "./", "start_url": "./", "scope": "./",
+  "display": "standalone", "orientation": "any", "background_color": "#0c5f5c", "theme_color": "#0c5f5c",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }

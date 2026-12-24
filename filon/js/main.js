@@ -127,13 +127,11 @@ function frame(now) {
 
 audio.configure(game.s.set);
 layout();
-const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-if (ios && !standalone && !game.s.seenInstall) { game.s.seenInstall = true; ui.install(); }
 if (saved) comeBack(); else { game.rollDaily(); game.s.last = Date.now(); loginAsked = true; }
 setInterval(() => ui.refresh(), 200);
 setInterval(save, 5000);
 requestAnimationFrame(frame);
 
 navigator.storage?.persist?.().catch(() => {});
-if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('../sw.js').catch(() => {});
 if (location.hostname === 'localhost') window.filon = { game, scene, ui, save }; // accès pour les tests
